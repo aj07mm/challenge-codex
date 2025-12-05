@@ -1,0 +1,1 @@
+from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\nfrom app.api import router as api_router\n\napp = FastAPI(title="AI Development Quiz App")\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=["*"],\n    allow_credentials=True,\n    allow_methods=["*"],\n    allow_headers=["*"],\n)\n\napp.include_router(api_router, prefix="/api")\n\n
